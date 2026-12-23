@@ -1,0 +1,7 @@
+# Arenas are saved here by /practice set player <1|2> [arena]
+# Example (written by the plugin):
+# arenas:
+#   main:
+#     p1: {world: spawn_practice, x: 0.5, y: 64.0, z: 0.5, yaw: 0.0, pitch: 0.0}
+#     p2: {world: spawn_practice, x: 20.5, y: 64.0, z: 0.5, yaw: 180.0, pitch: 0.0}
+arenas: {}
