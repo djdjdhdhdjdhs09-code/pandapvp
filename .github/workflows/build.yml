@@ -7,6 +7,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - run: mvn -B package
+      - name: Find pom.xml
+        run: |
+          POM=$(find . -name pom.xml -not -path "./.git/*" | head -1)
+          echo "Using $POM"
+          test -n "$POM"
+          mvn -B -f "$POM" package
       - uses: actions/upload-artifact@v4
-        with: { name: PANDA.pvp, path: target/PANDA.pvp.jar }
+        with: { name: PANDA.pvp, path: "**/target/PANDA.pvp.jar" }
